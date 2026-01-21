@@ -1,0 +1,77 @@
+info:
+  name: get breed with non-existing id
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseUrl}}/breeds/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: example
+    request:
+      url: "{{baseUrl}}/breeds/:id"
+      method: GET
+      params:
+        - name: id
+          value: ""
+          type: path
+    response:
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "data": {
+              "id": "f9643a80-af1d-422a-9f15-18d466822053",
+              "type": "breed",
+              "attributes": {
+                "name": "Caucasian Shepherd Dog",
+                "life": {
+                  "min": 15,
+                  "max": 20
+                },
+                "male_weight": {
+                  "min": 50,
+                  "max": 100
+                },
+                "female_weight": {
+                  "min": 50,
+                  "max": 100
+                },
+                "description": "The Caucasian Shepherd dog is a serious guardian breed and should never be taken lightly.",
+                "hypoallergenic": false
+              }
+            },
+            "links": {
+              "self": "https://dogapi.dog/api/v2/breeds/f9643a80-af1d-422a-9f15-18d466822053"
+            }
+          }
+  - name: 404 Response
+    description: not-found
+    request:
+      url: "{{baseUrl}}/breeds/:id"
+      method: GET
+      params:
+        - name: id
+          value: ""
+          type: path
+    response:
+      statusText: Not Found
+      body:
+        type: text
+        data: ""

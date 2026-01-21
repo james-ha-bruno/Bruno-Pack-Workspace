@@ -1,0 +1,4 @@
+name: main
+variables:
+  - name: baseUrl
+    value: https://wizard-world-api.herokuapp.com

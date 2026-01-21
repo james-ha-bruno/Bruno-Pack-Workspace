@@ -1,0 +1,77 @@
+info:
+  name: get group with non-existing id
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseUrl}}/groups/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: example
+    request:
+      url: "{{baseUrl}}/groups/:id"
+      method: GET
+      params:
+        - name: id
+          value: ""
+          type: path
+    response:
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "data": {
+              "id": "02124eb6-1baa-410c-90ea-6b8629fb0837",
+              "type": "group",
+              "attributes": {
+                "name": "Foundation Stock Service"
+              },
+              "relationships": {
+                "breeds": {
+                  "data": [
+                    {
+                      "id": "b0b6810c-fb88-4987-ad0a-ae0440b04634",
+                      "type": "breed"
+                    },
+                    {
+                      "id": "4bc90a09-5406-4739-96c6-ac2161fbfa4e",
+                      "type": "breed"
+                    }
+                  ]
+                }
+              }
+            },
+            "links": {
+              "self": "https://dogapi.dog/api/v2/groups/02124eb6-1baa-410c-90ea-6b8629fb0837"
+            }
+          }
+  - name: 404 Response
+    description: not-found
+    request:
+      url: "{{baseUrl}}/groups/:id"
+      method: GET
+      params:
+        - name: id
+          value: ""
+          type: path
+    response:
+      statusText: Not Found
+      body:
+        type: text
+        data: ""

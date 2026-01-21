@@ -1,0 +1,16 @@
+opencollection: 1.0.0
+info:
+  name: "Bruno-Pack"
+  type: workspace
+
+collections:
+  - name: "GitHub REST API"
+    path: "collections/github-rest-api-collection"
+  - name: "API V2"
+    path: "collections/API V2"
+  - name: "WizardWorldApi"
+    path: "collections/WizardWorldApi"
+
+specs:
+
+docs: ''

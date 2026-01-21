@@ -1,0 +1,147 @@
+info:
+  name: get /Houses
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/Houses"
+  params:
+    - name: query
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: OK
+    request:
+      url: "{{baseUrl}}/Houses"
+      method: GET
+      params:
+        - name: query
+          value: ""
+          type: query
+    response:
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/plain
+      body:
+        type: text
+        data: |-
+          [
+            {
+              "id": "",
+              "name": "",
+              "houseColours": "",
+              "founder": "",
+              "animal": "",
+              "element": "",
+              "ghost": "",
+              "commonRoom": "",
+              "heads": [
+                {
+                  "id": "",
+                  "firstName": "",
+                  "lastName": ""
+                }
+              ],
+              "traits": [
+                {
+                  "id": "",
+                  "name": ""
+                }
+              ]
+            }
+          ]
+  - name: 200 Response
+    description: OK
+    request:
+      url: "{{baseUrl}}/Houses"
+      method: GET
+      params:
+        - name: query
+          value: ""
+          type: query
+    response:
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "id": "",
+              "name": "",
+              "houseColours": "",
+              "founder": "",
+              "animal": "",
+              "element": "",
+              "ghost": "",
+              "commonRoom": "",
+              "heads": [
+                {
+                  "id": "",
+                  "firstName": "",
+                  "lastName": ""
+                }
+              ],
+              "traits": [
+                {
+                  "id": "",
+                  "name": ""
+                }
+              ]
+            }
+          ]
+  - name: 200 Response
+    description: OK
+    request:
+      url: "{{baseUrl}}/Houses"
+      method: GET
+      params:
+        - name: query
+          value: ""
+          type: query
+    response:
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/json
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "id": "",
+              "name": "",
+              "houseColours": "",
+              "founder": "",
+              "animal": "",
+              "element": "",
+              "ghost": "",
+              "commonRoom": "",
+              "heads": [
+                {
+                  "id": "",
+                  "firstName": "",
+                  "lastName": ""
+                }
+              ],
+              "traits": [
+                {
+                  "id": "",
+                  "name": ""
+                }
+              ]
+            }
+          ]

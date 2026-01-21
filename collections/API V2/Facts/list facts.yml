@@ -1,0 +1,52 @@
+info:
+  name: list facts
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/facts"
+  params:
+    - name: limit
+      value: ""
+      type: query
+      description: Number of facts to return (max 5, defaults to 1)
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: example
+    request:
+      url: "{{baseUrl}}/facts"
+      method: GET
+      params:
+        - name: limit
+          value: ""
+          type: query
+          description: Number of facts to return (max 5, defaults to 1)
+          disabled: true
+    response:
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "data": [
+              {
+                "id": "1cd1a16d-6fe1-40ea-9dd2-c21dd0f7c24e",
+                "type": "fact",
+                "attributes": {
+                  "body": "Many foot disorders in dogs are caused by long toenails."
+                }
+              }
+            ]
+          }
